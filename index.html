@@ -1059,6 +1059,38 @@
             .bola-grid .bola-done-card { grid-column: span var(--bola-done-span-hp, 1); }
         }
 
+        /* Tur panduan: satu bagian terang, sisanya redup oleh bayangan lubang sorot */
+        .tour { position: fixed; inset: 0; z-index: 65; }
+        .tour-hole { position: absolute; border-radius: 14px; box-shadow: 0 0 0 200vmax rgba(15, 23, 42, 0.66); outline: 3px solid #60A5FA; outline-offset: 2px; transition: top 240ms var(--ease-out), left 240ms var(--ease-out), width 240ms var(--ease-out), height 240ms var(--ease-out); }
+        .tour-hole[data-empty="1"] { outline-color: transparent; }
+        .tour-card { position: absolute; display: flex; flex-direction: column; width: 380px; max-width: calc(100vw - 24px); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow: hidden; border-radius: 16px; background: #fff; color: #0F172A; box-shadow: 0 20px 44px -14px rgba(15, 23, 42, 0.55); transition: top 240ms var(--ease-out), left 240ms var(--ease-out); }
+        .tour-track { flex: none; height: 6px; background: #DBEAFE; }
+        .tour-fill { height: 100%; background: #2563EB; transform: scaleX(0); transform-origin: left; transition: transform 240ms var(--ease-out); }
+        .tour-head { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 8px 0 18px; font-size: 12px; font-weight: 600; color: #475569; }
+        .tour-close { min-width: 40px; min-height: 40px; border-radius: 10px; font-size: 20px; line-height: 1; color: #475569; }
+        .tour-text { min-height: 0; overflow-y: auto; padding: 2px 18px 14px; }
+        .tour-text h2 { font-size: 17px; font-weight: 800; line-height: 1.3; }
+        .tour-text p { margin-top: 6px; font-size: 14px; line-height: 1.55; color: #334155; }
+        .tour-points { margin-top: 10px; display: grid; gap: 6px; font-size: 13px; line-height: 1.45; color: #334155; }
+        .tour-points b { color: #0F172A; }
+        .tour-flow { margin-top: 12px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+        .tour-flow li { padding: 8px 8px 9px; border-radius: 10px; background: #F1F5F9; font-size: 12px; line-height: 1.35; color: #475569; }
+        .tour-flow b { display: block; margin-bottom: 2px; font-size: 13px; color: #0F172A; }
+        .tour-flow li[data-mine="1"] { background: #2563EB; color: #DBEAFE; }
+        .tour-flow li[data-mine="1"] b { color: #fff; }
+        .tour-foot { flex: none; display: flex; justify-content: space-between; gap: 10px; padding: 12px 18px 16px; border-top: 1px solid #E2E8F0; }
+        .tour-btn { min-height: 44px; padding: 0 18px; border-radius: 12px; border: 1px solid #CBD5E1; background: #fff; font-size: 14px; font-weight: 700; color: #1E293B; }
+        .tour-btn--next { flex: 1; max-width: 220px; border-color: #2563EB; background: #2563EB; color: #fff; }
+        .tour-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .tour button:focus-visible, .guide-topic:focus-visible { outline: 3px solid #60A5FA; outline-offset: 2px; }
+        .tour-sample { border: 2px dashed #60A5FA; }
+        .guide-topic { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 10px 14px; border: 1px solid #E2E8F0; border-radius: 12px; background: #fff; text-align: left; }
+        .guide-topic small { flex: none; font-size: 12px; font-weight: 600; color: #475569; }
+        .guide-topic small[data-done="1"] { color: #15803D; }
+        @media (hover: hover) { .guide-topic:hover { border-color: #93C5FD; background: #EFF6FF; } .tour-btn--next:hover { background: #1D4ED8; } }
+        @media (max-height: 479px) { .tour-card { width: 290px; } .tour-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 559px) { .tour-card { width: calc(100vw - 24px); } .tour-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after {
                 animation-duration: 0.01ms !important;
@@ -1382,6 +1414,11 @@
                 </div>
                 <span id="activeLifecycleBadge" class="hidden text-center text-[11px] font-bold px-2.5 py-1 rounded-lg border"></span>
 
+                <button type="button" id="btnGuide" onclick="openGuideMenu()" title="Panduan memakai portal" aria-label="Panduan"
+                    class="w-full min-h-[36px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#EFF6FF] hover:border-[#BFDBFE] text-slate-700 hover:text-[#1D4ED8] flex items-center justify-center gap-2 text-xs font-semibold btn-tactile">
+                    <svg class="shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 4"/><path d="M12 17.5h.01"/></svg>
+                    <span class="sidebar-footer-text">Panduan</span>
+                </button>
                 <details class="relative menu-pop">
                     <summary class="w-full min-h-[36px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:bg-[#EFF6FF] hover:border-[#BFDBFE] text-slate-700 hover:text-[#1D4ED8] flex items-center justify-center gap-2 text-xs font-semibold btn-tactile" aria-label="Menu utilitas lainnya">
                         <svg class="shrink-0" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
@@ -1444,6 +1481,10 @@
                         </span>
                         <button type="button" onclick="startNewContract()" aria-label="Kontrak Baru" data-create-contract class="min-h-[34px] px-3 py-1 rounded-xl text-xs font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white btn-tactile shrink-0">
                             + Baru
+                        </button>
+                        <button type="button" id="btnMobGuide" onclick="openGuideMenu()" aria-label="Panduan"
+                            class="min-h-[34px] w-9 rounded-xl border border-slate-200 bg-white hover:bg-[#EFF6FF] hover:border-[#BFDBFE] text-slate-700 hover:text-[#1D4ED8] flex items-center justify-center btn-tactile">
+                            <svg class="shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.6-2.9 4"/><path d="M12 17.5h.01"/></svg>
                         </button>
                         <details class="relative menu-pop">
                             <summary class="min-h-[34px] w-9 rounded-xl border border-slate-200 bg-white hover:bg-[#EFF6FF] hover:border-[#BFDBFE] text-slate-700 hover:text-[#1D4ED8] flex items-center justify-center btn-tactile" aria-label="Menu utilitas mobile">
@@ -3375,6 +3416,41 @@
     </div>
 
     <!-- MODAL 7: INSPEKTOR TEKS HASIL SMART OCR (0 API KEY) -->
+    <!-- Menu Panduan dan tur interaktif -->
+    <div id="guideModal" onclick="if (event.target === this) closeGuideMenu()" class="motion-dialog hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-lg max-h-[90vh] flex flex-col overflow-hidden">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
+                <div>
+                    <h3 id="guideTitle" class="text-sm font-bold text-slate-900">Panduan</h3>
+                    <p class="text-xs text-slate-600 mt-0.5">Layar akan menunjukkan tombolnya satu per satu. Data Anda tidak berubah.</p>
+                </div>
+                <button type="button" onclick="closeGuideMenu()" class="min-h-[34px] px-3 py-1 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Tutup</button>
+            </div>
+            <div id="guideMenuBody" class="p-5 space-y-3 overflow-y-auto"></div>
+        </div>
+    </div>
+
+    <div id="tourLayer" class="tour hidden">
+        <div id="tourHole" class="tour-hole" aria-hidden="true"></div>
+        <div id="tourCard" class="tour-card" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+            <div id="tourTrack" class="tour-track" role="progressbar" aria-label="Kemajuan panduan" aria-valuemin="1" aria-valuenow="1" aria-valuemax="1">
+                <div id="tourFill" class="tour-fill"></div>
+            </div>
+            <div class="tour-head">
+                <span id="tourCount"></span>
+                <button type="button" onclick="endTour()" class="tour-close" aria-label="Tutup panduan">&times;</button>
+            </div>
+            <div class="tour-text" aria-live="polite">
+                <h2 id="tourTitle"></h2>
+                <div id="tourBody"></div>
+            </div>
+            <div class="tour-foot">
+                <button type="button" id="tourBack" onclick="moveTour(-1)" class="tour-btn">Kembali</button>
+                <button type="button" id="tourNext" onclick="moveTour(1)" class="tour-btn tour-btn--next">Lanjut</button>
+            </div>
+        </div>
+    </div>
+
     <div id="ocrTextModal" onclick="if (event.target === this) closeModal('ocrTextModal')" class="motion-dialog hidden fixed inset-0 z-50 bg-slate-950/60 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="ocrTextModalTitle">
         <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-2">
@@ -4063,6 +4139,11 @@
                         trapDialogTabKey(ev, drawerEl);
                         return;
                     }
+                    const guideEl = document.getElementById('guideModal');
+                    if (guideEl && !guideEl.classList.contains('hidden')) {
+                        trapDialogTabKey(ev, guideEl);
+                        return;
+                    }
                 }
                 if (ev.key === 'Escape') {
                     closeContractDetailDrawer();
@@ -4071,6 +4152,7 @@
                     closeModal('smartPasteModal');
                     closeModal('amQueueModal');
                     closeModal('ocrTextModal');
+                    closeGuideMenu();
                 }
             });
 
@@ -4189,6 +4271,7 @@
 
         function setAppShellLocked(locked) {
             const isLocked = Boolean(locked);
+            if (isLocked) endTour(true);
             setGasBootState(isLocked ? 'locked' : 'ready');
             const shell = document.getElementById('appShell');
             if (shell) {
@@ -5107,6 +5190,7 @@
                 } else if (isPejabatReviewerRole(roleCode)) {
                     setWorkspaceView('APPROVAL', true);
                 }
+                scheduleFirstTour();
             }
         }
 
@@ -16489,6 +16573,481 @@
                 showToast('Mode Lokal: NO. KB resmi "' + noKb + '" diterbitkan.', 'success');
             }
         }
+
+        /* TUR PANDUAN: AWAL */
+        /**
+         * Tur hanya menunjuk dan berpindah menu. Tidak memanggil server, tidak mengisi kolom.
+         * view = menu yang dibuka, step = langkah formulir, target = bagian yang disorot (yang pertama terlihat),
+         * fit = sorot isinya saja, bukan ruang kosong di wadahnya, for = peran yang melihatnya, more = hanya muncul bila topiknya dibuka dari menu Panduan (true untuk semua, atau daftar peran).
+         */
+        const TOUR_TOPICS = [
+            {
+                key: 'KENALAN', title: 'Kenalan', for: ['am', 'reviewer', 'bidding', 'admin', 'viewer'],
+                steps: [
+                    { flow: true, title: 'Selamat datang di Portal Kontrak', body: 'Setiap kontrak melewati empat tahap ini. Tahap berwarna biru adalah bagian Anda. Klik Lanjut untuk melihat tombolnya satu per satu.' },
+                    {
+                        target: '#appSidebar nav, #appTopHeader .mob-nav', fit: true, title: 'Menu utama', body: 'Semua pekerjaan dimulai dari sini. Angka di samping menu adalah jumlah kontraknya.',
+                        points: [['Monitoring Live', 'semua kontrak dan siapa yang memegangnya'], ['Meja Review', 'kontrak yang menunggu keputusan'], ['Formulir', 'tempat mengisi data kontrak'], ['Riwayat', 'kontrak yang dibuat di portal'], ['Audit Log', 'catatan siapa melakukan apa']]
+                    }
+                ]
+            },
+            {
+                key: 'FORMULIR', title: 'Membuat kontrak', desc: 'Dari mengisi data sampai mengajukan review', for: ['am', 'reviewer', 'bidding', 'admin'],
+                steps: [
+                    { view: 'FORM', target: '#btnNewContract, #appTopHeader [data-create-contract]', title: 'Mulai kontrak baru', body: 'Klik tombol ini untuk membuka formulir kosong. Kontraknya tidak harus sudah ada di Data TR5.' },
+                    {
+                        view: 'FORM', step: 1, target: '#smartDropZone', title: 'Isi lebih cepat dari data lama', body: 'Kolom di formulir bisa terisi sendiri. Bagian ini boleh dilewati.',
+                        points: [['Kolom pencarian', 'ambil data kontrak yang sudah ada'], ['Unggah berkas', 'baca Word, PDF, foto, atau Excel'], ['Tempel WA', 'baca pesan order dari WhatsApp']]
+                    },
+                    { more: true, view: 'FORM', step: 1, target: '#workspaceStepperAnchor', title: 'Empat langkah pengisian', body: 'Klik nomornya untuk berpindah langkah. Setiap langkah menunjukkan yang belum diisi, dan isian tersimpan otomatis di browser ini.' },
+                    {
+                        view: 'FORM', step: 1, target: '#stepSection_1 [role="radiogroup"]', title: 'Langkah 1: pilih jenis kontrak', body: 'Pilih jenisnya, lalu isi data pelanggan di bawahnya. Kolom bertanda bintang wajib diisi.',
+                        points: [['Kontrak Baru', 'pelanggan atau layanan baru'], ['Amandemen', 'memperpanjang atau mengubah kontrak lama'], ['WMS Voucher', 'layanan WiFi di banyak lokasi']]
+                    },
+                    { more: true, view: 'FORM', step: 1, target: '#stepSection_1 > div:nth-child(2)', title: 'Data pelanggan', body: 'Isi nama, NPWP, alamat, dan orang yang menandatangani. Data ini dipakai di semua dokumen, jadi cukup diketik sekali.' },
+                    { view: 'FORM', step: 2, target: '#stepSection_2', title: 'Langkah 2: layanan dan biaya', body: 'Pilih produk, lalu isi jumlah, biaya instalasi, dan biaya bulanan. Total dan PPN dihitung sendiri.' },
+                    { view: 'FORM', step: 3, target: '#stepSection_3', more: ['admin'], title: 'Langkah 3: jadwal dan surat', body: 'Isi durasi dan tanggal mulai, tanggal berakhir dihitung sendiri. Tanggal surat harus berurutan: SPPH, SPH, lalu MoM.' },
+                    { view: 'FORM', step: 4, target: '#stepSection_4 > div:first-child', title: 'Langkah 4: pejabat dan pengiriman', body: 'Pejabat penandatangan dipilih sendiri oleh portal sesuai segmen dan nilai kontrak. Periksa juga email tujuan di bawahnya.' },
+                    { more: true, view: 'FORM', step: 4, target: '#btnToggleDockDetails', title: 'Rincian biaya', body: 'Buka untuk melihat biaya instalasi, biaya bulanan, PPN, dan hal yang masih perlu diperiksa.' },
+                    {
+                        view: 'FORM', step: 4, target: '#dockActions', title: 'Simpan, periksa, lalu ajukan', body: 'Tombol ini selalu ada di bawah formulir.',
+                        points: [['Simpan', 'menyimpan draf ke Riwayat'], ['Pratinjau', 'melihat isi kontrak'], ['Form KB, Exsum, TUP4', 'mengunduh berkas Excel'], ['Ajukan Review', 'membuat semua dokumen dan mengirimnya ke reviewer']]
+                    }
+                ]
+            },
+            {
+                key: 'RIWAYAT', title: 'Riwayat dan dokumen final', desc: 'Memperbaiki, mencetak, dan memperpanjang kontrak', for: ['am', 'reviewer', 'bidding', 'admin', 'viewer'],
+                steps: [
+                    { more: true, view: 'HISTORY', target: '#historyWorkspaceSection > .workspace-card', title: 'Cari kontrak', body: 'Ketik nama pelanggan atau nomornya, atau saring menurut status. Perlu diperbaiki berarti ada catatan reviewer untuk Anda.' },
+                    { view: 'HISTORY', sample: 'HISTORY', target: '[data-tour-part="status"]', title: 'Baca status kontrak', body: 'Ini kartu contoh. Label pertama adalah status kontrak. Di bawahnya terlihat reviewer yang sudah selesai dan yang memberi catatan.' },
+                    { view: 'HISTORY', sample: 'HISTORY', target: '[data-tour-part="perbaiki"]', for: ['am', 'reviewer', 'bidding', 'admin'], title: 'Perbaiki sesuai catatan', body: 'Muncul bila reviewer memberi catatan. Klik, ubah isian yang diminta, lalu klik Kirim Revisi.' },
+                    { view: 'HISTORY', sample: 'HISTORY', target: '[data-tour-part="final"]', for: ['am', 'reviewer', 'bidding', 'admin'], title: 'Buat dokumen final', body: 'Muncul setelah NO. KB terbit. Semua dokumen dibuat ulang dengan nomor resmi, siap dicetak dan ditandatangani.' },
+                    { view: 'HISTORY', sample: 'HISTORY', target: '[data-tour-part="berkas"]', title: 'Buka berkasnya', body: 'PDF, Word, dan Excel terakhir selalu bisa dibuka dari sini.', more: true },
+                    { view: 'HISTORY', sample: 'HISTORY', target: '[data-tour-part="amandemen"]', for: ['am', 'reviewer', 'bidding', 'admin'], title: 'Perpanjang kontrak lama', body: 'Amandemen H+1 membuat pengajuan baru dari kontrak ini. Tanggal mulainya satu hari setelah kontrak lama berakhir. Kontrak lama tidak berubah.' }
+                ]
+            },
+            {
+                key: 'REVIEW', title: 'Mereview kontrak', desc: 'Membaca kontrak, mengisi checklist, dan memutuskan', for: ['reviewer', 'bidding', 'admin'],
+                steps: [
+                    { more: true, view: 'APPROVAL', target: '#approvalWorkspaceSection > .workspace-card', title: 'Antrian review', body: 'Pilih sumber kontrak, cari pelanggan, lalu saring menurut status. Kontrak yang masih di Data TR5 perlu ditarik ke portal dulu.' },
+                    { view: 'APPROVAL', sample: 'APPROVAL', target: '[data-tour-part="baca"]', more: ['admin'], title: 'Baca kontraknya dulu', body: 'Ini kartu contoh. Klik Buka PDF untuk membaca kontrak. Berkas Excel dan folder pelanggan ada di sebelahnya.' },
+                    { view: 'APPROVAL', sample: 'APPROVAL', target: '[data-tour-part="checklist"]', title: 'Isi checklist', body: 'Checklist menyesuaikan peran Anda. Jawaban NO wajib diberi keterangan.' },
+                    { view: 'APPROVAL', sample: 'APPROVAL', target: '[data-tour-part="keputusan"]', title: 'Simpan keputusan', body: 'Pilih Selesai bila sudah benar. Pilih Ada catatan bila harus diperbaiki, dan tulis bagian yang salah. Catatan itu langsung terlihat oleh AM.' },
+                    { view: 'APPROVAL', sample: 'APPROVAL', target: '[data-tour-part="nokb"]', for: ['bidding', 'admin'], title: 'Terbitkan NO. KB', body: 'Terbuka setelah semua reviewer selesai. Isi nomor dari CR TR5, periksa tanggalnya, lalu klik Terbitkan NO. KB. Nomor yang sudah dipakai akan ditolak.' }
+                ]
+            },
+            {
+                key: 'ADMIN', title: 'Tugas Admin BS', desc: 'Menyetujui pengguna dan mengembalikan kontrak terhapus', for: ['admin'],
+                steps: [
+                    { view: 'ADMIN', target: '#adminPendingRequestsSection', title: 'Setujui pendaftar baru', body: 'Periksa peran dan segmennya, lalu klik Setujui atau Tolak. Pastikan Anda mengenal orangnya bila emailnya belum terbukti lewat Google.' },
+                    { view: 'ADMIN', target: '#adminUsersSection', title: 'Atur pengguna', body: 'Ubah peran, segmen, atau status, lalu klik Simpan. PIN pengguna yang lupa diganti dari sini.' },
+                    { more: true, view: 'AUDIT', target: '#deletedContractsCard, #auditWorkspaceSection > .workspace-card', title: 'Kontrak terhapus dan Audit Log', body: 'Kontrak yang terhapus bisa dikembalikan dari halaman ini. Setiap tindakan pengguna juga tercatat di sini.' }
+                ]
+            },
+            {
+                key: 'MONITORING', title: 'Memantau kontrak', desc: 'Mencari kontrak dan melihat siapa yang memegangnya', for: ['am', 'reviewer', 'bidding', 'admin', 'viewer'],
+                steps: [
+                    { more: true, view: 'DASHBOARD', target: '#globalSegmentBar', title: 'Pilih segmen', body: 'Semua angka dan daftar mengikuti segmen yang dipilih. Segmen di luar akses Anda tidak bisa dibuka.' },
+                    { view: 'DASHBOARD', target: '#dashboardWorkspaceSection .hero-tools', more: ['admin'], title: 'Cari kontrak apa pun', body: 'Ketik nama pelanggan atau nomor KB. Segarkan Live mengambil data TR5 terbaru saat itu juga.' },
+                    { view: 'DASHBOARD', target: '#dashBolaCardsContainer', title: 'Bola ada di siapa', body: 'Menunjukkan berapa kontrak yang sedang ditunggu dari tiap manager. Klik salah satu untuk melihat kontraknya.' },
+                    { more: true, view: 'DASHBOARD', target: '#liveStatusPillsBar', title: 'Saring menurut status', body: 'Pilih satu status. Penanda di sampingnya, misalnya yang lebih dari 3 hari, bisa digabung dengan status.' },
+                    { view: 'DASHBOARD', target: '#liveContractsTableBody, #liveContractsMobileList', title: 'Daftar kontrak', body: 'Klik satu baris untuk membuka detailnya: status tiap reviewer, tanggal, dan tautan berkas.' }
+                ]
+            },
+            {
+                key: 'SELESAI', title: 'Selesai', for: ['am', 'reviewer', 'bidding', 'admin', 'viewer'],
+                steps: [
+                    { target: '#btnGuide, #btnMobGuide', title: 'Butuh bantuan lagi?', body: 'Klik Panduan kapan saja. Anda bisa mengulang seluruh tur atau memilih satu bagian saja, dengan penjelasan yang lebih rinci.' }
+                ]
+            }
+        ];
+
+        /** Yang menjadi pekerjaan utama tiap peran ditunjukkan lebih dulu. */
+        const TOUR_FULL_ORDER = {
+            am: ['KENALAN', 'FORMULIR', 'RIWAYAT', 'MONITORING', 'SELESAI'],
+            reviewer: ['KENALAN', 'REVIEW', 'MONITORING', 'SELESAI'],
+            bidding: ['KENALAN', 'REVIEW', 'MONITORING', 'SELESAI'],
+            admin: ['KENALAN', 'FORMULIR', 'RIWAYAT', 'REVIEW', 'ADMIN', 'MONITORING', 'SELESAI'],
+            viewer: ['KENALAN', 'MONITORING', 'RIWAYAT', 'SELESAI']
+        };
+
+        const TOUR_FLOW_OWNERS = [
+            { label: 'Isi data', who: 'AM atau Operator', mine: ['am', 'admin'] },
+            { label: 'Review', who: 'Manager terkait', mine: ['reviewer', 'bidding', 'admin'] },
+            { label: 'NO. KB', who: 'Manager Bidding', mine: ['bidding', 'admin'] },
+            { label: 'Dokumen final', who: 'AM atau Operator', mine: ['am', 'admin'] }
+        ];
+
+        /** Langkah untuk satu topik, atau tur singkat semua topik bila key = 'FULL'. */
+        function buildTourSteps(key, role) {
+            const isFull = key === 'FULL';
+            const keys = isFull ? (TOUR_FULL_ORDER[role] || []) : [key];
+            return keys.reduce(function (all, topicKey) {
+                const topic = TOUR_TOPICS.find(function (t) { return t.key === topicKey; });
+                if (!topic || topic.for.indexOf(role) === -1) return all;
+                const steps = topic.steps.filter(function (s) { return (!s.for || s.for.indexOf(role) !== -1) && !(isFull && (s.more === true || (s.more || []).indexOf(role) !== -1)); });
+                return all.concat(steps.map(function (s) { return Object.assign({ topic: topic.title }, s); }));
+            }, []);
+        }
+
+        /** Topik yang bisa dipilih di menu Panduan, diurutkan menurut pekerjaan utama peran itu. */
+        function listTourTopics(role) {
+            const order = TOUR_FULL_ORDER[role] || [];
+            const rank = function (t) { const i = order.indexOf(t.key); return i === -1 ? order.length : i; };
+            return TOUR_TOPICS
+                .filter(function (t) { return t.desc && t.for.indexOf(role) !== -1; })
+                .sort(function (a, b) { return rank(a) - rank(b); })
+                .map(function (t) { return { key: t.key, title: t.title, desc: t.desc, count: buildTourSteps(t.key, role).length }; });
+        }
+
+        function parseTourRecord(raw) {
+            let data = null;
+            try { data = JSON.parse(raw); } catch (e) { data = null; }
+            const isRecord = Boolean(data) && typeof data === 'object' && !Array.isArray(data);
+            const rec = isRecord ? data : {};
+            return {
+                seen: rec.seen === true,
+                step: Number.isInteger(rec.step) && rec.step > 0 ? rec.step : 0,
+                topics: Array.isArray(rec.topics) ? rec.topics.filter(function (t) { return typeof t === 'string'; }) : []
+            };
+        }
+
+        /** Letak lubang sorot dan kartu. Bagian yang terlalu tinggi dipotong supaya kartu tidak pernah menutupinya. */
+        function placeTour(rect, card, vw, vh) {
+            const edge = 12;
+            const gap = 14;
+            const clamp = function (v, min, max) { return Math.max(min, Math.min(v, Math.max(min, max))); };
+            if (!rect) return { hole: null, card: { left: Math.round((vw - card.width) / 2), top: Math.round(Math.max(edge, (vh - card.height) / 2)) } };
+
+            const pad = 6;
+            const left = clamp(rect.left - pad, 4, vw - 40);
+            const top = clamp(rect.top - pad, 4, vh - 44);
+            const hole = {
+                left: left,
+                top: top,
+                width: clamp(rect.left + rect.width + pad, left + 32, vw - 4) - left,
+                height: clamp(rect.top + rect.height + pad, top + 36, vh - 4) - top
+            };
+            const right = hole.left + hole.width;
+            const bottom = hole.top + hole.height;
+            const alignedLeft = clamp(hole.left, edge, vw - card.width - edge);
+            const alignedTop = clamp(hole.top, edge, vh - card.height - edge);
+
+            if (right + gap + card.width + edge <= vw) return { hole: hole, card: { left: right + gap, top: alignedTop } };
+            if (hole.left - gap - card.width >= edge) return { hole: hole, card: { left: hole.left - gap - card.width, top: alignedTop } };
+            if (bottom + gap + card.height + edge <= vh) return { hole: hole, card: { left: alignedLeft, top: bottom + gap } };
+            if (hole.top - gap - card.height >= edge) return { hole: hole, card: { left: alignedLeft, top: hole.top - gap - card.height } };
+
+            // HP yang diputar mendatar terlalu pendek untuk atas dan bawah, jadi layarnya dibagi kiri dan kanan
+            const sideWidth = vw - edge - card.width - gap - hole.left;
+            if (vh < 480 && sideWidth >= 60) {
+                hole.width = sideWidth;
+                return { hole: hole, card: { left: vw - edge - card.width, top: alignedTop } };
+            }
+
+            const below = vh - edge - card.height - gap;
+            if (below - hole.top >= 60) {
+                hole.height = below - hole.top;
+                return { hole: hole, card: { left: alignedLeft, top: below + gap } };
+            }
+            const holeTop = edge + card.height + gap;
+            hole.height = Math.max(36, bottom - holeTop);
+            hole.top = holeTop;
+            return { hole: hole, card: { left: alignedLeft, top: edge } };
+        }
+
+        /** Kartu contoh supaya tombolnya bisa ditunjukkan walau pengguna belum punya kontrak. Tombolnya tidak menjalankan apa pun. */
+        function tourSampleHtml(kind, role) {
+            const canEdit = role !== 'viewer';
+            const btn = 'min-h-[44px] sm:min-h-[32px] px-3 py-1 rounded-lg text-[11px] font-bold ';
+            const plain = 'min-h-[44px] sm:min-h-[32px] px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white border border-slate-300 text-slate-800';
+            const pill = function (text, cls) { return '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-md border ' + cls + '">' + text + '</span>'; };
+            const ok = 'bg-emerald-50 text-emerald-800 border-emerald-200';
+            const note = 'bg-red-50 text-[#DC2626] border-red-200';
+            const isHistory = kind === 'HISTORY';
+            const head = [
+                '<article data-tour-sample class="workspace-card tour-sample p-4 space-y-2.5">',
+                '<div data-tour-part="status" class="space-y-1.5">',
+                '<div class="flex flex-wrap items-center gap-1.5">',
+                pill(isHistory ? 'Perlu diperbaiki (v1)' : 'Menunggu review (v1)', isHistory ? note : 'bg-amber-100 text-amber-900 border-amber-300'),
+                '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#1E3A8A] text-white">SMES</span>',
+                '<span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">Contoh</span>',
+                '</div>',
+                '<h3 class="text-sm font-bold text-slate-900">PT CONTOH SEJAHTERA</h3>',
+                '<div class="flex flex-wrap gap-1.5">',
+                pill('Mgr BS: Selesai', ok) + pill('Mgr PRQ: Selesai', ok) + (isHistory ? pill('Mgr Sol: Ada catatan', note) : pill('Mgr Sol: Belum mulai', 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]')),
+                '</div></div>'
+            ].join('');
+
+            if (isHistory) {
+                return head + '<div class="flex flex-wrap gap-1.5 pt-1">' +
+                    (canEdit ? '<button type="button" data-tour-part="perbaiki" class="' + btn + 'bg-[#2563EB] text-white">Perbaiki</button><button type="button" data-tour-part="final" class="' + btn + 'bg-[#16A34A] text-white">Buat Dokumen Final</button>' : '') +
+                    '<span data-tour-part="berkas" class="inline-flex flex-wrap gap-1.5"><button type="button" class="' + plain + '">PDF</button><button type="button" class="' + plain + '">DOCX</button><button type="button" class="' + plain + '">Form KB, Exsum, TUP4</button></span>' +
+                    (canEdit ? '<button type="button" data-tour-part="amandemen" class="' + btn + 'bg-sky-700 text-white">Amandemen H+1</button>' : '') +
+                    '</div></article>';
+            }
+            return head +
+                '<div data-tour-part="baca" class="flex flex-wrap gap-1.5"><button type="button" class="' + plain + '">Buka PDF</button><button type="button" class="' + plain + '">Form KB, Exsum, TUP4</button><button type="button" class="' + plain + '">Folder Drive</button></div>' +
+                '<div class="pt-3 border-t border-slate-100 space-y-2.5">' +
+                '<div data-tour-part="keputusan" class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">' +
+                '<span class="sm:col-span-3 field-input-sm bg-white font-semibold">Pilih keputusan...</span>' +
+                '<span class="sm:col-span-6 field-input-sm bg-white text-slate-500">Catatan untuk AM</span>' +
+                '<button type="button" class="sm:col-span-3 ' + btn + 'bg-[#2563EB] text-white">Simpan Keputusan</button></div>' +
+                '<button type="button" data-tour-part="checklist" class="' + btn + 'bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE]">Buka Checklist Verifikasi</button></div>' +
+                (role === 'bidding' || role === 'admin'
+                    ? '<div data-tour-part="nokb" class="rounded-xl border border-emerald-300 bg-emerald-50/60 p-3 grid grid-cols-1 sm:grid-cols-12 gap-2 items-center"><span class="sm:col-span-6 field-input-sm bg-white text-slate-500">Nomor dari CR TR5</span><span class="sm:col-span-3 field-input-sm bg-white text-slate-500">Tanggal terbit</span><button type="button" class="sm:col-span-3 ' + btn + 'bg-[#2563EB] text-white">Terbitkan NO. KB</button></div>'
+                    : '') +
+                '</article>';
+        }
+
+        const TOUR_SAMPLE_BOX = { HISTORY: 'historyListContainer', APPROVAL: 'approvalCardsContainer' };
+        const FIRST_TOUR_DELAY_MS = 900;
+        let tour = null;
+        let firstTourTimer = null;
+
+        function getTourRole() {
+            const role = String((currentActorProfile && currentActorProfile.role) || '').toUpperCase();
+            if (role === 'VIEWER' || role === 'ADMIN_BS') return role === 'VIEWER' ? 'viewer' : 'admin';
+            if (role === 'MGR_BIDDING') return 'bidding';
+            return isPejabatReviewerRole(role) ? 'reviewer' : 'am';
+        }
+
+        function getTourStorageKey() {
+            const email = String((currentActorProfile && currentActorProfile.email) || 'local').trim().toLowerCase();
+            return 'kontrak_tur_v1_' + email;
+        }
+
+        function readTourRecord() {
+            try { return parseTourRecord(localStorage.getItem(getTourStorageKey())); } catch (e) { return parseTourRecord(null); }
+        }
+
+        /** false bila browser memblokir penyimpanan; tur tetap bisa dibuka, hanya kemajuannya tidak diingat. */
+        function saveTourRecord(changes) {
+            try {
+                localStorage.setItem(getTourStorageKey(), JSON.stringify(Object.assign(readTourRecord(), changes)));
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        /** Tawarkan tur sekali saja per pengguna di browser ini, dan jangan memotong orang yang sedang mengisi formulir. */
+        function scheduleFirstTour() {
+            clearTimeout(firstTourTimer);
+            firstTourTimer = setTimeout(function () {
+                const isBusy = tour || !currentActorProfile || currentWorkspaceView === 'FORM' || document.querySelector('.motion-dialog:not(.hidden), #rbacOverlay:not(.hidden)');
+                if (isBusy || readTourRecord().seen) return;
+                // Tanpa penyimpanan, tur akan muncul lagi setiap halaman dibuka
+                if (saveTourRecord({ seen: true })) startTour('FULL', 0);
+            }, FIRST_TOUR_DELAY_MS);
+        }
+
+        function openGuideMenu() {
+            const role = getTourRole();
+            const rec = readTourRecord();
+            const total = buildTourSteps('FULL', role).length;
+            const canResume = rec.step > 0 && rec.step < total;
+            const primary = 'w-full min-h-[44px] px-4 rounded-xl text-sm font-bold bg-[#2563EB] hover:bg-[#1D4ED8] text-white btn-tactile';
+            document.getElementById('guideMenuBody').innerHTML =
+                '<button type="button" class="' + primary + '" onclick="startTour(\'FULL\', ' + (canResume ? rec.step : 0) + ')">' + (canResume ? 'Lanjutkan tur dari langkah ' + (rec.step + 1) : 'Mulai tur lengkap') + '</button>' +
+                (canResume ? '<button type="button" class="w-full min-h-[40px] text-xs font-semibold text-[#1D4ED8] hover:underline" onclick="startTour(\'FULL\', 0)">Ulangi dari awal</button>' : '') +
+                '<p class="pt-1 text-xs font-semibold text-slate-700">Atau pilih satu bagian</p>' +
+                listTourTopics(role).map(function (t) {
+                    const isDone = rec.topics.indexOf(t.key) !== -1;
+                    return '<button type="button" class="guide-topic" onclick="startTour(\'' + t.key + '\', 0)"><span><b class="block text-sm font-bold text-slate-900">' + escapeHtml(t.title) + '</b><span class="block text-xs text-slate-600">' + escapeHtml(t.desc) + '</span></span><small data-done="' + (isDone ? '1' : '0') + '">' + (isDone ? 'Sudah dilihat' : t.count + ' langkah') + '</small></button>';
+                }).join('');
+            const modal = document.getElementById('guideModal');
+            modal.classList.remove('hidden');
+            focusFirstInDialog(document.getElementById('guideMenuBody'));
+        }
+
+        function closeGuideMenu() {
+            const modal = document.getElementById('guideModal');
+            if (!modal || modal.classList.contains('hidden')) return;
+            modal.classList.add('hidden');
+            focusGuideButton();
+        }
+
+        function focusGuideButton() {
+            const btn = findTourTarget('#btnGuide, #btnMobGuide');
+            if (btn) btn.focus({ preventScroll: true });
+        }
+
+        /** Elemen pertama yang benar-benar terlihat; sidebar dan header HP punya tombol yang sama. */
+        function findTourTarget(selector) {
+            if (!selector) return null;
+            return Array.from(document.querySelectorAll(selector)).find(function (el) {
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.height > 0;
+            }) || null;
+        }
+
+        function startTour(key, index) {
+            const steps = buildTourSteps(key, getTourRole());
+            if (!steps.length) return;
+            clearTimeout(firstTourTimer);
+            closeModal('guideModal');
+            tour = {
+                key: key,
+                steps: steps,
+                index: Math.max(0, Math.min(Number(index) || 0, steps.length - 1)),
+                back: { view: currentWorkspaceView, step: currentStep, scrollY: window.scrollY, visited: Object.assign({}, visitedSteps) },
+                timer: setInterval(placeCurrentTour, 200)
+            };
+            document.querySelectorAll('details.menu-pop[open]').forEach(function (d) { d.removeAttribute('open'); });
+            document.getElementById('appShell').inert = true;
+            document.getElementById('tourLayer').classList.remove('hidden');
+            window.addEventListener('scroll', placeCurrentTour, { passive: true });
+            window.addEventListener('resize', placeCurrentTour);
+            document.addEventListener('keydown', handleTourKeydown, true);
+            showTourStep();
+        }
+
+        function moveTour(delta) {
+            if (!tour) return;
+            const next = tour.index + delta;
+            if (next < 0) return;
+            if (next >= tour.steps.length) {
+                finishTour();
+                return;
+            }
+            tour.index = next;
+            showTourStep();
+        }
+
+        function showTourStep() {
+            const step = tour.steps[tour.index];
+            const total = tour.steps.length;
+            const isLast = tour.index === total - 1;
+            if (step.view && step.view !== currentWorkspaceView) setWorkspaceView(step.view, true);
+            if (step.step && step.step !== currentStep) goToStep(step.step, true);
+            syncTourSample(step.sample);
+
+            document.getElementById('tourTitle').textContent = step.title;
+            document.getElementById('tourBody').innerHTML = renderTourBody(step);
+            document.getElementById('tourCount').textContent = 'Langkah ' + (tour.index + 1) + ' dari ' + total + ', ' + step.topic;
+            document.getElementById('tourFill').style.transform = 'scaleX(' + ((tour.index + 1) / total) + ')';
+            const track = document.getElementById('tourTrack');
+            track.setAttribute('aria-valuemax', String(total));
+            track.setAttribute('aria-valuenow', String(tour.index + 1));
+            document.getElementById('tourBack').disabled = tour.index === 0;
+            const nextBtn = document.getElementById('tourNext');
+            nextBtn.textContent = isLast ? 'Selesai' : 'Lanjut';
+            document.querySelector('#tourCard .tour-text').scrollTop = 0;
+
+            if (tour.key === 'FULL') saveTourRecord({ step: tour.index });
+            scrollToTourTarget(findTourTarget(step.target));
+            placeCurrentTour();
+            nextBtn.focus({ preventScroll: true });
+        }
+
+        function renderTourBody(step) {
+            const role = getTourRole();
+            const flow = step.flow ? '<ol class="tour-flow">' + TOUR_FLOW_OWNERS.map(function (f) {
+                return '<li data-mine="' + (f.mine.indexOf(role) !== -1 ? '1' : '0') + '"><b>' + escapeHtml(f.label) + '</b>' + escapeHtml(f.who) + '</li>';
+            }).join('') + '</ol>' : '';
+            const points = step.points ? '<ul class="tour-points">' + step.points.map(function (p) {
+                return '<li><b>' + escapeHtml(p[0]) + '</b>: ' + escapeHtml(p[1]) + '</li>';
+            }).join('') + '</ul>' : '';
+            const body = step.flow && role === 'viewer' ? 'Setiap kontrak melewati empat tahap ini. Akun Anda bisa memantau semuanya tanpa mengubah apa pun. Klik Lanjut untuk mulai.' : '';
+            return '<p>' + (body || escapeHtml(step.body)) + '</p>' + flow + points;
+        }
+
+        /** Menaruh kartu contoh di atas daftar, atau membuangnya bila langkah ini tidak memakainya. */
+        function syncTourSample(kind) {
+            const box = kind ? document.getElementById(TOUR_SAMPLE_BOX[kind]) : null;
+            document.querySelectorAll('[data-tour-sample]').forEach(function (el) { if (!box || el.parentElement !== box) el.remove(); });
+            if (box && !box.querySelector('[data-tour-sample]')) box.insertAdjacentHTML('afterbegin', tourSampleHtml(kind, getTourRole()));
+        }
+
+        function scrollToTourTarget(el) {
+            tour.pageHeight = document.documentElement.scrollHeight;
+            if (!el || el.closest('#appSidebar, #appTopHeader')) return;
+            const header = document.getElementById('appTopHeader');
+            const headerHeight = header ? header.getBoundingClientRect().height : 0;
+            const scrollToTop = function (node) {
+                window.scrollTo({ top: Math.max(0, window.scrollY + node.getBoundingClientRect().top - headerHeight - 24), behavior: 'instant' });
+            };
+            const sample = el.closest('[data-tour-sample]');
+            scrollToTop(sample || el);
+            // Tampilkan kartu contoh dari judulnya, kecuali tombolnya jadi terlalu bawah untuk ditemani kartu penjelasan
+            if (sample && el.getBoundingClientRect().bottom > window.innerHeight * 0.6) scrollToTop(el);
+        }
+
+        function getTourTargetRect(el, step) {
+            const rect = el.getBoundingClientRect();
+            if (!step.fit) return rect;
+            const bottom = Array.from(el.children).reduce(function (max, c) { return Math.max(max, c.getBoundingClientRect().bottom); }, rect.top);
+            return { left: rect.left, top: rect.top, width: rect.width, height: Math.min(rect.height, bottom - rect.top + 6) };
+        }
+
+        function placeCurrentTour() {
+            if (!tour) return;
+            const step = tour.steps[tour.index];
+            // Sinkron data bisa menggambar ulang daftar dan membuang kartu contohnya
+            syncTourSample(step.sample);
+            const el = findTourTarget(step.target);
+            // Data yang baru selesai dimuat menggeser halaman, jadi sasarannya dicari lagi
+            if (document.documentElement.scrollHeight !== tour.pageHeight) scrollToTourTarget(el);
+            const card = document.getElementById('tourCard');
+            const hole = document.getElementById('tourHole');
+            const vw = document.documentElement.clientWidth;
+            const vh = window.innerHeight;
+            const pos = placeTour(el ? getTourTargetRect(el, step) : null, { width: card.offsetWidth, height: card.offsetHeight }, vw, vh);
+            const box = pos.hole || { left: vw / 2, top: vh / 2, width: 0, height: 0 };
+            hole.setAttribute('data-empty', pos.hole ? '0' : '1');
+            ['left', 'top', 'width', 'height'].forEach(function (k) { hole.style[k] = Math.round(box[k]) + 'px'; });
+            card.style.left = Math.round(pos.card.left) + 'px';
+            card.style.top = Math.round(pos.card.top) + 'px';
+        }
+
+        function handleTourKeydown(ev) {
+            if (!tour) return;
+            if (ev.key === 'Tab') {
+                trapDialogTabKey(ev, document.getElementById('tourCard'));
+                return;
+            }
+            const action = { Escape: endTour, ArrowRight: function () { moveTour(1); }, ArrowLeft: function () { moveTour(-1); } }[ev.key];
+            if (!action) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            action();
+        }
+
+        function finishTour() {
+            const key = tour.key;
+            const role = getTourRole();
+            const topics = readTourRecord().topics;
+            if (key === 'FULL') saveTourRecord({ step: 0 });
+            else if (topics.indexOf(key) === -1) saveTourRecord({ topics: topics.concat(key) });
+            endTour();
+            // Setelah tur pertama, buka langsung tempat kerja utama peran itu
+            if (key === 'FULL' && (role === 'reviewer' || role === 'bidding')) setWorkspaceView('APPROVAL', true);
+        }
+
+        /** Menutup tur dan mengembalikan layar seperti sebelumnya. isSessionOver = layar login yang mengambil alih. */
+        function endTour(isSessionOver) {
+            clearTimeout(firstTourTimer);
+            if (!tour) return;
+            const back = tour.back;
+            clearInterval(tour.timer);
+            tour = null;
+            window.removeEventListener('scroll', placeCurrentTour);
+            window.removeEventListener('resize', placeCurrentTour);
+            document.removeEventListener('keydown', handleTourKeydown, true);
+            document.getElementById('tourLayer').classList.add('hidden');
+            document.getElementById('appShell').inert = false;
+            syncTourSample('');
+            if (isSessionOver === true) return;
+
+            Object.keys(visitedSteps).forEach(function (k) { delete visitedSteps[k]; });
+            Object.assign(visitedSteps, back.visited);
+            goToStep(back.step, true);
+            setWorkspaceView(back.view, true);
+            window.scrollTo({ top: back.scrollY, behavior: 'instant' });
+            focusGuideButton();
+        }
+        /* TUR PANDUAN: AKHIR */
 
         function setRoleMode(mode, skipNotice) {
             currentRoleMode = mode === 'AM' ? 'AM' : 'INPUTER';
